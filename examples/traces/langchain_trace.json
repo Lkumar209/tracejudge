@@ -1,0 +1,22 @@
+{
+  "input": "What is the current weather in Tokyo and should I bring an umbrella?",
+  "intermediate_steps": [
+    [
+      {
+        "tool": "weather_api",
+        "tool_input": {"location": "Tokyo, Japan", "units": "metric"},
+        "log": "I need to check the current weather in Tokyo to answer this question."
+      },
+      "Current conditions in Tokyo: 18°C, overcast with light rain, 85% humidity, 60% chance of continued precipitation over next 3 hours."
+    ],
+    [
+      {
+        "tool": "weather_forecast",
+        "tool_input": {"location": "Tokyo", "hours": 6},
+        "log": "Let me also check the forecast to give better umbrella advice."
+      },
+      "6-hour forecast: Rain likely for next 4 hours, clearing by evening. Total expected: 8mm precipitation."
+    ]
+  ],
+  "output": "The current weather in Tokyo is overcast with light rain at 18°C. **Yes, definitely bring an umbrella!** Rain is expected to continue for the next 4 hours with about 8mm of precipitation total, clearing up by evening."
+}

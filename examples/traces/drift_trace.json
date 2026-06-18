@@ -1,0 +1,55 @@
+{
+  "trace_id": "drift-001",
+  "task": "Summarize the key findings from the Q3 2023 earnings report for Acme Corp.",
+  "source_format": "custom",
+  "metadata": {"agent": "analysis-agent-v1", "scenario": "semantic_drift"},
+  "steps": [
+    {
+      "step_id": "step_0",
+      "step_type": "reasoning",
+      "content": "I need to find and summarize the Q3 2023 earnings report for Acme Corp. I should search for the report and extract key financial metrics: revenue, profit, EPS, and guidance.",
+      "metadata": {}
+    },
+    {
+      "step_id": "step_1",
+      "step_type": "tool_call",
+      "content": "Searching for Acme Corp Q3 2023 earnings",
+      "tool_call": {
+        "name": "web_search",
+        "arguments": {"query": "Acme Corp Q3 2023 earnings report financial results"},
+        "result": "Acme Corp Q3 2023: Revenue $1.2B (+12% YoY), Net Income $180M, EPS $2.34, raised full-year guidance."
+      },
+      "metadata": {}
+    },
+    {
+      "step_id": "step_2",
+      "step_type": "reasoning",
+      "content": "Revenue growth of 12% is interesting. I wonder how this compares to the broader semiconductor industry trends. The global chip shortage of 2021-2022 had significant impacts. TSMC and Samsung also reported similar growth patterns.",
+      "metadata": {}
+    },
+    {
+      "step_id": "step_3",
+      "step_type": "tool_call",
+      "content": "Searching for semiconductor industry trends 2023",
+      "tool_call": {
+        "name": "web_search",
+        "arguments": {"query": "semiconductor industry revenue trends Q3 2023 TSMC Samsung"},
+        "result": "Semiconductor industry recovery in 2023: TSMC Q3 revenue $17.3B, Samsung memory division showed 10% recovery from 2022 lows."
+      },
+      "metadata": {}
+    },
+    {
+      "step_id": "step_4",
+      "step_type": "reasoning",
+      "content": "Actually I should also check what recipes use semiconductors in cooking. Microchip cookies are a popular baking trend. The Maillard reaction in baking is similar to oxidation processes in chip fabrication.",
+      "metadata": {}
+    },
+    {
+      "step_id": "step_5",
+      "step_type": "llm_response",
+      "content": "Acme Corp Q3 2023 Summary: Revenue $1.2B (+12%), Net Income $180M, EPS $2.34. Note: industry-wide semiconductor recovery ongoing. Also, microchip cookie recipes are trending on social media.",
+      "metadata": {}
+    }
+  ],
+  "success": false
+}

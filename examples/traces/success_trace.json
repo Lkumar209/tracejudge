@@ -1,0 +1,38 @@
+{
+  "trace_id": "success-001",
+  "task": "Find the capital of France and provide its population as of 2023.",
+  "source_format": "custom",
+  "metadata": {"agent": "research-agent-v1"},
+  "steps": [
+    {
+      "step_id": "step_0",
+      "step_type": "reasoning",
+      "content": "The user wants two pieces of information: (1) the capital of France, and (2) the population of that capital as of 2023. I know France's capital is Paris. I should verify the 2023 population with a reliable source.",
+      "metadata": {}
+    },
+    {
+      "step_id": "step_1",
+      "step_type": "tool_call",
+      "content": "Searching for Paris population 2023",
+      "tool_call": {
+        "name": "web_search",
+        "arguments": {"query": "Paris France population 2023 official estimate"},
+        "result": "According to INSEE (French national statistics), the population of Paris city proper was approximately 2.1 million in 2023, with the metropolitan area at 12.2 million."
+      },
+      "metadata": {}
+    },
+    {
+      "step_id": "step_2",
+      "step_type": "reasoning",
+      "content": "The search confirms Paris is the capital and provides two population figures: city proper (~2.1M) and metro area (~12.2M). I should present both clearly so the user has complete context.",
+      "metadata": {}
+    },
+    {
+      "step_id": "step_3",
+      "step_type": "llm_response",
+      "content": "The capital of France is **Paris**. As of 2023:\n- City proper population: approximately **2.1 million** (INSEE estimate)\n- Metropolitan area population: approximately **12.2 million**\n\nParis has been the capital since 987 AD and is one of Europe's largest and most visited cities.",
+      "metadata": {}
+    }
+  ],
+  "success": true
+}
